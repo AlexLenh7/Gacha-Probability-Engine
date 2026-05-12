@@ -50,7 +50,6 @@ void ResultSet::computeStats() const {
         cachedHistogram_[bucketIndex]++;
     }
 
-    // TODO: Set statsDirty_ = false.
     statsDirty_ = false;
 }
 

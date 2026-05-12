@@ -127,7 +127,6 @@ void Serializer::report(const std::string& dir, std::ostream& output) {
         // load the file into the result set
         ResultSet file = Serializer::load(entry.path().string());
         
-        // 
         results.emplace_back(name, std::move(file));
     }
 

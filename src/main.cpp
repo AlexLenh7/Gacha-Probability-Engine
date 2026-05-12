@@ -10,6 +10,7 @@
 #include <thread>
 #include <filesystem>
 #include <iterator>
+#include <chrono>
 
 ResultSet runSimulation(const Banner& banner, int totalSims, int batchSize, ThreadPool& pool) {
     int numBatches = totalSims / batchSize;
@@ -75,7 +76,12 @@ int main() {
     constexpr int BATCH_SIZE = 1000;
 
     // returns the number of concurrent threads supported
+    
     std::size_t numThreads = std::thread::hardware_concurrency();
+    std::cout << "Using " << numThreads << " Threads" << '\n';
+
+    // Testing purposes for elapsed speed
+    //std::size_t numThreads = 1;
     
     // defaults to 4
     if (numThreads == 0) {
@@ -83,9 +89,15 @@ int main() {
     }
     ThreadPool pool(numThreads);
 
+    auto start = std::chrono::high_resolution_clock::now();
     ResultSet wuwaRes = runSimulation(wuwa, TOTAL_SIMS, BATCH_SIZE, pool);
     ResultSet hsrRes = runSimulation(hsr, TOTAL_SIMS, BATCH_SIZE, pool);
-    
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "Elapsed: "
+          << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+          << "ms\n";
+
     print_save_games(wuwa, wuwaRes);
     print_save_games(hsr, hsrRes);
     
